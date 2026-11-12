@@ -1,0 +1,74 @@
+{
+  "P001": {
+    "brand": "huni",
+    "color": "black",
+    "material": "cotton",
+    "size": "M"
+  },
+  "P002": {
+    "brand": "huni",
+    "color": "black",
+    "material": "cotton",
+    "size": "M"
+  },
+  "P003": {
+    "brand": "huni",
+    "color": "black",
+    "material": "cotton",
+    "size": "L"
+  },
+  "P004": {
+    "brand": "luma",
+    "color": "white",
+    "material": "polyester",
+    "size": null
+  },
+  "P005": {
+    "brand": "nori",
+    "color": "red",
+    "material": "leather",
+    "size": null
+  },
+  "P006": {
+    "brand": "kora",
+    "color": null,
+    "material": "stainless steel",
+    "size": null
+  },
+  "P007": {
+    "brand": null,
+    "color": "blue",
+    "material": null,
+    "size": "40"
+  },
+  "P008": {
+    "brand": "echo",
+    "color": "black",
+    "material": null,
+    "size": null
+  },
+  "P009": {
+    "brand": "sora",
+    "color": null,
+    "material": "polyester",
+    "size": "XL"
+  },
+  "P010": {
+    "brand": null,
+    "color": "red",
+    "material": null,
+    "size": null
+  },
+  "P011": {
+    "brand": null,
+    "color": null,
+    "material": null,
+    "size": null
+  },
+  "P012": {
+    "brand": null,
+    "color": null,
+    "material": null,
+    "size": null
+  }
+}
