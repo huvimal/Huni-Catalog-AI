@@ -5,7 +5,6 @@ extract supported product attributes, flag possible duplicates, review saved dra
 and export approved records with an audit trail.
 
 Read the [case study](CASE_STUDY.md) for the problem, review workflow and validation scope.
-Vietnamese publication steps: [GitHub, LinkedIn and Upwork](HUONG_DAN_DANG_DU_AN.md).
 
 ## Quick start (Windows PowerShell, Python 3.11+)
 
