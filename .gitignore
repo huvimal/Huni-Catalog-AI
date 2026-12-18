@@ -1,10 +1,11 @@
+node_modules/
+dist/
+.netlify/
+test-results/
+playwright-report/
 .venv/
 __pycache__/
 *.pyc
-.env
-.streamlit/secrets.toml
 private/
-reports/
-.agents/
-.claude/
-HUONG_DAN_DANG_DU_AN.md
+.env
+bench/cache/
