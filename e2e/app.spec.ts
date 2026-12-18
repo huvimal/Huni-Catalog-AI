@@ -20,5 +20,9 @@ test('own files, another product, markup as text', async ({ page }) => {
   const pair = page.locator('.pair').first(); await expect(pair).toContainText('<img src=x'); await expect(pair).toContainText('B is 1% cheaper')
   await pair.getByLabel('Another product').selectOption({ label: 'Canon EOS R10 body' }); await expect(pair.locator('.tag.b')).toContainText('R10')
 })
+test('changing files while results are shown never mixes old and new', async ({ page }) => {
+  await page.goto('/?lang=en'); await page.locator('.pair').first().waitFor()
+  await page.getByTestId('a').setInputFiles(csv('name,price\nOnly lamp,5')); await page.getByTestId('b').setInputFiles(csv('name,price\nOnly lamp,5')); await expect(page.locator('.pair')).toHaveCount(1)
+})
 test('explains an unreadable file', async ({ page }) => { await page.goto('/?lang=en'); await page.locator('.pair').first().waitFor(); await page.getByTestId('b').setInputFiles(csv('')); await expect(page.getByRole('alert')).toBeVisible() })
 test('fits a phone', async ({ page }) => { await page.setViewportSize({ width: 390, height: 844 }); await page.goto('/?lang=vi'); await page.locator('.pair').first().waitFor(); expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390) })

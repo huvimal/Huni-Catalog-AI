@@ -13,17 +13,20 @@ const zoneOf = (s: number): Zone => (s >= 0.7 ? 'sure' : s >= 0.38 ? 'check' : '
 
 export default function App() {
   const [lang, setLang] = useState(firstLang), t = texts[lang]
-  const [books, setBooks] = useState<Record<Side, Book> | null>(null), [done, setDone] = useState<Done | null>(null), [problem, setProblem] = useState(false)
+  const [books, setBooks] = useState<Record<Side, Book> | null>(null), [answer, setAnswer] = useState<{ of: object; done: Done } | null>(null), [problem, setProblem] = useState(false)
   /** What the person decided for a product of A: the product of B it belongs to, or -1 for none. */
   const [choice, setChoice] = useState<Map<number, number>>(new Map()), [swap, setSwap] = useState<Map<number, number>>(new Map())
-  const worker = useRef<Worker | null>(null), job = useRef(0)
+  const worker = useRef<Worker | null>(null), job = useRef(0), asked = useRef<object | null>(null)
   useEffect(() => { document.documentElement.lang = lang; document.title = `Huni Catalog: ${t.title}` }, [lang, t])
-  useEffect(() => { const w = new Worker(new URL('./match.worker.ts', import.meta.url), { type: 'module' }); w.onmessage = ({ data }: MessageEvent<Done>) => { if (data.id === job.current) setDone(data) }; worker.current = w; return () => w.terminate() }, [])
+  useEffect(() => { const w = new Worker(new URL('./match.worker.ts', import.meta.url), { type: 'module' }); w.onmessage = ({ data }: MessageEvent<Done>) => { if (data.id === job.current) setAnswer({ of: asked.current!, done: data }) }; worker.current = w; return () => w.terminate() }, [])
   const load = async () => { const [a, b] = await Promise.all((['a', 'b'] as const).map(async (s) => { const table = parseTable(await (await fetch(`./shop-${s}.csv`)).text(), `shop-${s}.csv`); return { table, columns: guess(table) } })); setBooks({ a: a!, b: b! }) }
   const started = useRef(false)
   useEffect(() => { if (!started.current) { started.current = true; void load().catch(() => setProblem(true)) } }, [])
   const goods = useMemo(() => books && { a: productsOf(books.a.table, books.a.columns), b: productsOf(books.b.table, books.b.columns) }, [books])
-  useEffect(() => { if (!goods) return; setDone(null); setChoice(new Map()); setSwap(new Map()); worker.current!.postMessage({ id: ++job.current, left: goods.a, right: goods.b } satisfies Job) }, [goods])
+  useEffect(() => { if (!goods) return; asked.current = goods; setChoice(new Map()); setSwap(new Map()); worker.current!.postMessage({ id: ++job.current, left: goods.a, right: goods.b } satisfies Job) }, [goods])
+
+  // An answer belongs to the catalogues it was worked out for. Rows of older ones must never meet newer products.
+  const done = answer && answer.of === goods ? answer.done : null
 
   const open = async (side: Side, file?: File) => {
     if (!file || !books) return
