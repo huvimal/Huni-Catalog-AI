@@ -1,0 +1,58 @@
+:root { --ink: #35203b; --soft: #6a5870; --yellow: #ffd94f; --mint: #8fdcc0; --wash: #f2eef4; --line: #d9cfdd; color-scheme: light; font: 400 1rem/1.5 'Mulish Variable', sans-serif; color: var(--ink); background: var(--wash) }
+* { box-sizing: border-box }
+body { margin: 0 }
+button, select { font: inherit; color: inherit }
+button { cursor: pointer; background: none; border: 2px solid var(--ink); border-radius: 6px; padding: .32rem .9rem; font-weight: 700 }
+h1, h2, p, ul { margin: 0; padding: 0 }
+ul { list-style: none }
+:focus-visible { outline: 3px solid #7a3aa8; outline-offset: 2px }
+.link { border: 0; padding: .3rem 0; text-decoration: underline; text-underline-offset: .2em; font-weight: 600 }
+.solid { background: var(--ink); color: #fff }
+header, main { max-width: 76rem; margin: 0 auto; padding: 0 clamp(1rem, 4vw, 2.5rem) }
+.bar { display: flex; justify-content: space-between; align-items: center; padding-top: 1rem }
+h1 { font: 800 clamp(2.1rem, 6vw, 4.3rem)/1.12 'Epilogue Variable', sans-serif; letter-spacing: -.04em; margin: 1.8rem 0 .5rem }
+.lead { font-size: 1.13rem; color: var(--soft); max-width: 58ch }
+h2 { font: 700 1.35rem/1.3 'Epilogue Variable', sans-serif; letter-spacing: -.015em }
+h2 span { font-weight: 400; color: var(--soft) }
+.quiet { color: var(--soft) }
+.problem { color: #a51236; font-weight: 700; margin-top: .8rem }
+.books { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1.8rem }
+.book { padding: 1.1rem 1.3rem 1.2rem; border-radius: 6px; min-width: 0; overflow-wrap: anywhere }
+.book.a { background: var(--yellow) }
+.book.b { background: var(--mint) }
+.cols { display: flex; flex-wrap: wrap; align-items: end; gap: .6rem 1rem; margin-top: .8rem }
+label { font-size: .88rem; display: grid }
+select { border: 1.5px solid var(--ink); border-radius: 6px; background: rgb(255 255 255 / .65); padding: .3rem .4rem; max-width: 11rem; font-size: 1rem }
+main section { margin-top: 2.4rem }
+.head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1rem }
+main ul { margin-top: .9rem; display: grid; gap: .9rem }
+
+.pair { display: grid; grid-template-columns: minmax(0, 1fr) 8.5rem minmax(0, 1fr); align-items: center; transition: opacity .2s }
+.tag { position: relative; padding: .85rem 1.3rem; min-height: 4.6rem; display: flex; flex-direction: column; justify-content: center; overflow-wrap: anywhere; line-height: 1.35 }
+.tag b { font: 800 1.15rem/1.4 'Epilogue Variable', sans-serif; font-variant-numeric: tabular-nums }
+.tag::after { content: ''; position: absolute; top: calc(50% - .35rem); width: .7rem; height: .7rem; border-radius: 50%; background: var(--wash); box-shadow: 0 0 0 2px var(--ink) }
+.tag.a { background: var(--yellow); clip-path: polygon(0 0, calc(100% - 1.8rem) 0, 100% 50%, calc(100% - 1.8rem) 100%, 0 100%); padding-right: 3rem; border-radius: 6px 0 0 6px }
+.tag.a::after { right: 1rem }
+.tag.b { background: var(--mint); clip-path: polygon(1.8rem 0, 100% 0, 100% 100%, 1.8rem 100%, 0 50%); padding-left: 3rem; border-radius: 0 6px 6px 0 }
+.tag.b::after { left: 1rem }
+.string { text-align: center; font-size: .86rem; color: var(--soft); position: relative; line-height: 1.3; font-variant-numeric: tabular-nums }
+.string svg { position: absolute; left: -1.4rem; width: calc(100% + 2.8rem); height: 1.5rem; top: calc(50% - .75rem) }
+.string path { fill: none; stroke: var(--ink); stroke-width: 2; vector-effect: non-scaling-stroke }
+.string p { position: relative; transform: translateY(2.1rem) }
+.acts { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .8rem; padding: .5rem 0 .3rem }
+.acts label { display: flex; align-items: center; gap: .6rem; margin-left: auto; color: var(--soft); min-width: 0 }
+.acts select { max-width: min(19rem, 55vw); background: #fff; border-color: var(--line); font-size: .9rem }
+.pair.no .tag { opacity: .4 }
+.pair.yes .string path { stroke-width: 4 }
+.end { background: #fff; border-radius: 6px; padding: 1.4rem 1.5rem }
+.end .solid { margin-top: .9rem }
+footer { margin: 2.4rem 0 3rem; color: var(--soft); font-size: .93rem; max-width: 80ch }
+footer a { color: var(--ink) }
+@media (max-width: 46rem) {
+  .books { grid-template-columns: 1fr }
+  .pair { grid-template-columns: 1fr }
+  .string { display: flex; justify-content: center; padding: .2rem 0 }
+  .string p { transform: none } .string br { display: none } .string svg { display: none }
+  .tag.a { clip-path: none; padding-right: 1.3rem; border-radius: 6px 6px 0 0 } .tag.b { clip-path: none; padding-left: 1.3rem; border-radius: 0 0 6px 6px } .tag::after { display: none }
+  .acts label { margin: 0; flex-basis: 100% }
+}

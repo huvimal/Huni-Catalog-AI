@@ -1,20 +1,20 @@
-name: Catalog checks
-on: [push, pull_request]
+name: checks
+on:
+  push:
+    branches: [main]
+  pull_request:
 permissions:
   contents: read
 jobs:
-  tests:
-    runs-on: ubuntu-24.04
+  app:
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/setup-python@v7
-        with:
-          python-version: '3.11'
-      - run: python -m pip install -r requirements.txt
-      - run: python -m unittest discover -s tests -v
-      - run: python evaluate.py --mode local --limit 12 --output reports/ci-local.json
-      - uses: actions/upload-artifact@v7
-        if: always()
-        with:
-          name: catalog-evaluation
-          path: reports/
+      - uses: actions/setup-node@v6
+        with: {node-version: 22, cache: npm}
+      - run: npm ci
+      - run: npm run build
+      - run: npm test
+      - run: npm run bench
+      - run: npx playwright install --with-deps chromium
+      - run: npm run e2e
